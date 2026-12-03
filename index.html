@@ -584,39 +584,56 @@
     const SITE_URL = 'https://venti17.github.io/onepage-releases/';
     const RAW_BASE = `https://raw.githubusercontent.com/${REPO}/main`;
     const FALLBACK_LATEST = {
-      versionName: 'v2.4.0',
-      releaseDate: '即将同步最新公开发布',
-      apkUrl: `https://github.com/${REPO}/releases/latest`,
-      notes: [
-        '新增轻量待办事项（支持通知权限准点提醒、自动顺延与日记联动）',
-        '陪伴空间升级为可选 AI 个人生活助理（内置 3 套模板，支持对话建待办/写日历/转碎片）',
-        '接入 GitHub Releases 公开统一 OTA 与云端照片三档省流同步',
-        '音乐监听扩展至 QQ 音乐 / 网易云 / 酷狗，适配鸿蒙 2/3/4 及多品牌动态照片',
-        '全新 5 大分组清爽设置页、新手 3 步引导与 DeepSeek 余额实时查询'
-      ]
-    };
+      "versionCode": 28,
+      "versionName": "3.6.11",
+      "apkFile": "onepage-v3.6.11-b28.apk",
+      "tagName": "v3.6.11-b28",
+      "publishedAt": 1796294398429,
+      "notes": "1. 新增轻量待办事项（支持提醒、自动顺延与日记/AI联动）\n2. 接入 GitHub Releases 公开统一 OTA 与隐私完全隔离\n3. 新增新手 3 步引导、DeepSeek 余额查询与照片三档省流同步\n4. 陪伴空间支持开关与直连 AI（内置 3 套性格模板）双模式\n5. 全平台音乐监听、鸿蒙/多品牌兼容与全新 5 大分组清爽设置页"
+};
     const FALLBACK_CHANGELOG = [
       {
-        version: 'v2.4.0',
-        date: '最新发布',
-        highlights: [
-          '公开统一 OTA 与隐私隔离：支持 GitHub Releases 与 ghfast.top 国内加速镜像',
-          '全品牌通用化：扩展网易云/酷狗等全平台听歌，兼容鸿蒙/OPPO/vivo/三星动态照片与运动健康',
-          '设置页彻底重构为 5 大液态玻璃分级分组，新增新手 3 步快速上手与 DeepSeek 余额查询',
-          '新增轻量待办事项与本地通知提醒，陪伴空间升级为可选 AI 个人生活助理（内置 3 套模板，支持对话建待办/写日历/转碎片）',
-          '新增云端照片三档省流同步（默认高清压缩），守住坚果云 1GB/月 免费额度'
-        ]
+            "versionCode": 28,
+            "versionName": "3.6.11",
+            "notes": "1. 新增轻量待办事项（支持提醒、自动顺延与日记/AI联动）\n2. 接入 GitHub Releases 公开统一 OTA 与隐私完全隔离\n3. 新增新手 3 步引导、DeepSeek 余额查询与照片三档省流同步\n4. 陪伴空间支持开关与直连 AI（内置 3 套性格模板）双模式\n5. 全平台音乐监听、鸿蒙/多品牌兼容与全新 5 大分组清爽设置页",
+            "publishedAt": 1796294398429
       },
       {
-        version: 'v2.3.0',
-        date: '历史里程碑',
-        highlights: [
-          '支持手机可拖拽液态玻璃悬浮岛与平板横屏左侧悬浮轨双栏布局',
-          '新增碎片独立时间戳追记、自定义心情标签与月度 Bento 回顾',
-          '支持坚果云 WebDAV 双向同步与全量 ZIP 备份恢复'
-        ]
+            "versionCode": 19,
+            "versionName": "3.6.2",
+            "notes": "接入伙伴实时状态胶囊、今日动态一键接话与记忆抽屉，重做聊天界面并支持自定义头像与对话实时联动状态。\n修复音乐监听 30 秒定时落库与多设备同步按钮，新增全站视觉精修与历史更新日志查看。",
+            "publishedAt": 1796218200000,
+            "title": "伙伴实时状态、聊天重做与更新日志"
+      },
+      {
+            "versionCode": 17,
+            "versionName": "3.6",
+            "notes": "正式更名为「一页」并更换叠纸玻璃桌面图标；新增高德地图点聚合、「足迹 → 相册」视图、补写历史日记加图与完整系统相机直拍自动导入。\n新增碎片独立时间戳「追记」、日记「本地记录」优先与图文穿插去标题、全文搜索与月度回顾。\n全面适配平板横竖屏双栏布局，接入 WebDAV 云盘多端增量同步、多端屏幕使用统计与无线 OTA 自更新。",
+            "publishedAt": 1796194800000,
+            "title": "更名「一页」与多端大屏升级"
+      },
+      {
+            "versionCode": 12,
+            "versionName": "3.0",
+            "notes": "升级森系纸墨 / 晴空暖沙 / 暮色晚霞 / 极夜星尘四套主题与可拖动液态玻璃悬浮底栏。\n新增可选「陪伴」独立分页，打通双向日记同步、专属私聊与每晚新日记定时提醒，支持自定义伙伴名称。",
+            "publishedAt": 1796130000000,
+            "title": "液态玻璃与陪伴空间"
+      },
+      {
+            "versionCode": 6,
+            "versionName": "2.0",
+            "notes": "新增音乐监听与单曲循环精准计遍、运动健康多图合并识别（步数/热量/睡眠/心率/血氧/压力）。\n接入高德地图足迹模式、照片 EXIF 拍摄时间与坐标解析、全量 ZIP 备份恢复与一键分享导出。\n新增原生动态照片（Live Photo）无损导入与长按带声播放、指纹应用锁与每日定时自动总结。",
+            "publishedAt": 1796112000000,
+            "title": "听歌、健康与高德足迹"
+      },
+      {
+            "versionCode": 1,
+            "versionName": "1.0",
+            "notes": "搭建随手碎片记录、心情标签、拍照/相册选图、本地模板与 AI 整理日记、日历回看与设置页。",
+            "publishedAt": 1796090400000,
+            "title": "初始版本（一页诞生）"
       }
-    ];
+];
 
     const state = {
       theme: 'forest',
@@ -795,27 +812,71 @@
       }
     }
 
+    function normalizeLines(raw) {
+      if (Array.isArray(raw)) return raw.map(s => String(s).trim()).filter(Boolean);
+      if (typeof raw === 'string') {
+        return raw.split(/\r?\n/).map(s => s.replace(/^[-*•\d.、\s]+/, '').trim()).filter(Boolean);
+      }
+      return [];
+    }
+
+    function formatVer(v) {
+      if (!v) return 'Latest';
+      const s = String(v).trim();
+      return s.startsWith('v') || s.startsWith('V') ? s : `v${s}`;
+    }
+
+    function formatDate(raw) {
+      if (!raw) return '';
+      if (typeof raw === 'number' || /^\d{12,13}$/.test(String(raw))) {
+        const d = new Date(Number(raw));
+        if (!isNaN(d.getTime())) {
+          const y = d.getFullYear();
+          const m = String(d.getMonth() + 1).padStart(2, '0');
+          const day = String(d.getDate()).padStart(2, '0');
+          return `${y}-${m}-${day}`;
+        }
+      }
+      return String(raw).slice(0, 10);
+    }
+
     function renderChangelog(items) {
       const list = document.getElementById('changelog-list');
-      list.innerHTML = items.map(item => `
+      list.innerHTML = items.map(item => {
+        const lines = normalizeLines(item.highlights || item.notes || item.changes || item.items || item.body);
+        const dateStr = formatDate(item.publishedAt || item.date || item.releaseDate || item.published_at);
+        const ver = formatVer(item.versionName || item.version || item.tag_name);
+        const titleHtml = item.title ? `<span class="text-xs font-medium accent-pill px-2.5 py-0.5 rounded-full">${item.title}</span>` : '';
+        return `
         <div class="glass-card rounded-2xl p-5 space-y-2.5">
           <div class="flex items-center justify-between gap-2 flex-wrap">
-            <span class="font-bold text-base">${item.version || item.versionName || '新版发布'}</span>
-            <span class="text-xs text-mut">${item.date || item.releaseDate || ''}</span>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-bold text-base">${ver}</span>
+              ${titleHtml}
+            </div>
+            <span class="text-xs text-mut">${dateStr}</span>
           </div>
           <ul class="list-disc pl-5 space-y-1 text-sm text-sec">
-            ${(item.highlights || item.notes || []).map(line => `<li>${line}</li>`).join('')}
+            ${lines.map(line => `<li>${line}</li>`).join('')}
           </ul>
-        </div>`).join('');
+        </div>`;
+      }).join('');
     }
 
     function updateModalFromLatest(latest) {
-      const ver = latest.versionName || latest.version || 'Latest';
+      const ver = formatVer(latest.versionName || latest.version || latest.tagName);
+      const dateStr = formatDate(latest.publishedAt || latest.releaseDate) || '最新版';
       document.getElementById('hero-version-badge').textContent = `${ver} · Android / 鸿蒙 2·3·4 通用版`;
       document.getElementById('modal-version-tag').textContent = ver;
-      document.getElementById('modal-release-meta').textContent = `${latest.releaseDate || '最新版'} · Android 8.0+ / HarmonyOS 2·3·4`;
+      document.getElementById('modal-release-meta').textContent = `${dateStr} · Android 8.0+ / HarmonyOS 2·3·4`;
 
-      const directUrl = latest.apkUrl || latest.downloadUrl || `https://github.com/${REPO}/releases/latest`;
+      let directUrl = latest.apkUrl || latest.downloadUrl;
+      if (!directUrl && latest.tagName && latest.apkFile) {
+        directUrl = `https://github.com/${REPO}/releases/download/${latest.tagName}/${latest.apkFile}`;
+      }
+      if (!directUrl) {
+        directUrl = `https://github.com/${REPO}/releases/latest`;
+      }
       const mirrorUrl = directUrl.startsWith('https://github.com/') && directUrl.endsWith('.apk')
         ? `https://ghfast.top/${directUrl}`
         : directUrl;
@@ -823,49 +884,76 @@
       document.getElementById('direct-apk-link').href = directUrl;
       document.getElementById('mirror-apk-link').href = mirrorUrl;
 
-      const notes = Array.isArray(latest.notes)
-        ? latest.notes
-        : typeof latest.notes === 'string'
-          ? latest.notes.split('\n').filter(Boolean)
-          : FALLBACK_LATEST.notes;
-
+      const notes = normalizeLines(latest.notes || FALLBACK_LATEST.notes);
       document.getElementById('modal-release-notes').innerHTML = `
         <div class="font-semibold text-sm">本版更新内容</div>
         <ul class="list-disc pl-4 space-y-1">${notes.map(n => `<li>${n}</li>`).join('')}</ul>`;
+    }
+
+    async function fetchFirstJson(urls) {
+      for (const url of urls) {
+        try {
+          const res = await fetch(url, { cache: 'no-store' });
+          if (res.ok) return await res.json();
+        } catch (_) {}
+      }
+      return null;
     }
 
     async function fetchReleaseData(isManual = false) {
       const statusEl = document.getElementById('changelog-source-status');
       statusEl.textContent = '正在同步最新发版信息…';
       try {
-        const [latestRes, logRes] = await Promise.allSettled([
-          fetch(`${RAW_BASE}/latest.json`, { cache: 'no-store' }),
-          fetch(`${RAW_BASE}/changelog.json`, { cache: 'no-store' })
+        const [latestData, logData] = await Promise.all([
+          fetchFirstJson(['./latest.json', `${RAW_BASE}/latest.json`]),
+          fetchFirstJson(['./changelog.json', `${RAW_BASE}/changelog.json`])
         ]);
 
         let synced = false;
-        if (latestRes.status === 'fulfilled' && latestRes.value.ok) {
-          const data = await latestRes.value.json();
-          state.latest = data;
-          updateModalFromLatest(data);
+        if (latestData) {
+          state.latest = latestData;
+          updateModalFromLatest(latestData);
           synced = true;
         }
-        if (logRes.status === 'fulfilled' && logRes.value.ok) {
-          const logData = await logRes.value.json();
-          const list = Array.isArray(logData) ? logData : (logData.releases || logData.versions || []);
+        if (logData) {
+          const list = Array.isArray(logData) ? logData : (logData.releases || logData.versions || logData.entries || logData.changelog || []);
           if (list.length) {
             state.changelog = list;
             renderChangelog(list);
             synced = true;
           }
         }
+
+        if (!synced) {
+          const releases = await fetchFirstJson([`https://api.github.com/repos/${REPO}/releases?per_page=20`]);
+          if (Array.isArray(releases) && releases.length) {
+            const first = releases[0];
+            const apkAsset = (first.assets || []).find(a => a.name && a.name.endsWith('.apk'));
+            updateModalFromLatest({
+              versionName: first.tag_name || first.name,
+              releaseDate: (first.published_at || '').slice(0, 10),
+              apkUrl: apkAsset ? apkAsset.browser_download_url : first.html_url,
+              notes: normalizeLines(first.body)
+            });
+            const apiItems = releases.map(r => ({
+              versionName: (r.tag_name || r.name || '').replace(/^v/i, '').split('-b')[0],
+              publishedAt: r.published_at,
+              notes: r.body || ''
+            }));
+            const seen = new Set(apiItems.map(x => x.versionName));
+            const merged = [...apiItems, ...FALLBACK_CHANGELOG.filter(x => !seen.has(String(x.versionName)))];
+            renderChangelog(merged);
+            synced = true;
+          }
+        }
+
         statusEl.textContent = synced
           ? `已实时同步自 ${REPO}`
           : `已就绪 · 首次发布 OTA 后自动同步 ${REPO}`;
-        if (isManual) showToast(synced ? '已刷新最新版本信息' : '仓库尚未推送 latest.json，当前显示预览信息');
+        if (isManual) showToast(synced ? '已刷新完整历史更新日志' : '仓库尚未推送 changelog.json，当前显示预览信息');
       } catch (_) {
         statusEl.textContent = `已就绪 · 绑定仓库 ${REPO}`;
-        if (isManual) showToast('暂未连接到 GitHub，当前显示本地预览信息');
+        if (isManual) showToast('暂未连接到发版数据，当前显示本地预览信息');
       }
     }
 
