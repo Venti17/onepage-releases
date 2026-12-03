@@ -813,11 +813,23 @@
     }
 
     function normalizeLines(raw) {
-      if (Array.isArray(raw)) return raw.map(s => String(s).trim()).filter(Boolean);
-      if (typeof raw === 'string') {
-        return raw.split(/\r?\n/).map(s => s.replace(/^[-*•\d.、\s]+/, '').trim()).filter(Boolean);
-      }
-      return [];
+      const arr = Array.isArray(raw)
+        ? raw.map(s => String(s).trim())
+        : typeof raw === 'string'
+          ? raw.split(/\r?\n/).map(s => s.replace(/^[-*•\d.、\s]+/, '').trim())
+          : [];
+      return arr.filter(line => line && !/^(APK|SHA-?256)\s*[:：]/i.test(line));
+    }
+
+    function deriveTitle(item, lines) {
+      if (item.title && String(item.title).trim()) return String(item.title).trim();
+      const first = (lines[0] || '')
+        .replace(/（[^）]*）|\([^)]*\)/g, '')
+        .replace(/^(新增|接入|支持|修复|优化|重构|升级)/, '')
+        .trim();
+      if (!first) return '功能优化与更新';
+      const cut = first.split(/[，。；：、]/)[0].trim();
+      return cut.length > 16 ? cut.slice(0, 16) + '…' : cut;
     }
 
     function formatVer(v) {
@@ -846,7 +858,8 @@
         const lines = normalizeLines(item.highlights || item.notes || item.changes || item.items || item.body);
         const dateStr = formatDate(item.publishedAt || item.date || item.releaseDate || item.published_at);
         const ver = formatVer(item.versionName || item.version || item.tag_name);
-        const titleHtml = item.title ? `<span class="text-xs font-medium accent-pill px-2.5 py-0.5 rounded-full">${item.title}</span>` : '';
+        const badgeTitle = deriveTitle(item, lines);
+        const titleHtml = badgeTitle ? `<span class="text-xs font-medium accent-pill px-2.5 py-0.5 rounded-full">${badgeTitle}</span>` : '';
         return `
         <div class="glass-card rounded-2xl p-5 space-y-2.5">
           <div class="flex items-center justify-between gap-2 flex-wrap">
