@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="forest">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>一页 OnePage — 本地优先的液态玻璃日记与生活记录</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root,
+    [data-theme="forest"] {
+      --bg-base: #f2f5f1;
+      --bg-accent-1: rgba(94, 146, 112, 0.22);
+      --bg-accent-2: rgba(164, 198, 168, 0.28);
+      --bg-accent-3: rgba(226, 214, 188, 0.32);
+      --surface: rgba(255, 255, 255, 0.66);
+      --surface-strong: rgba(255, 255, 255, 0.86);
+      --surface-border: rgba(45, 76, 57, 0.12);
+      --text-primary: #1b2d22;
+      --text-secondary: #4a6052;
+      --text-muted: #6c8073;
+      --accent: #2f6f4e;
+      --accent-soft: rgba(47, 111, 78, 0.12);
+      --accent-text: #ffffff;
+      --shadow-glass: 0 18px 45px -16px rgba(27, 45, 34, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.82);
+    }
+
+    [data-theme="sand"] {
+      --bg-base: #f7f3ec;
+      --bg-accent-1: rgba(217, 165, 110, 0.24);
+      --bg-accent-2: rgba(132, 181, 214, 0.24);
+      --bg-accent-3: rgba(242, 221, 189, 0.34);
+      --surface: rgba(255, 252, 247, 0.68);
+      --surface-strong: rgba(255, 253, 249, 0.88);
+      --surface-border: rgba(112, 82, 52, 0.13);
+      --text-primary: #2d2318;
+      --text-secondary: #685543;
+      --text-muted: #8c7864;
+      --accent: #b8682b;
+      --accent-soft: rgba(184, 104, 43, 0.12);
+      --accent-text: #ffffff;
+      --shadow-glass: 0 18px 45px -16px rgba(68, 46, 22, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    [data-theme="ink"] {
+      --bg-base: #0f1519;
+      --bg-accent-1: rgba(56, 134, 128, 0.24);
+      --bg-accent-2: rgba(65, 92, 146, 0.22);
+      --bg-accent-3: rgba(34, 62, 74, 0.34);
+      --surface: rgba(24, 33, 40, 0.68);
+      --surface-strong: rgba(28, 39, 48, 0.88);
+      --surface-border: rgba(196, 222, 228, 0.12);
+      --text-primary: #eaf1f4;
+      --text-secondary: #a4b8c2;
+      --text-muted: #768d99;
+      --accent: #52b79a;
+      --accent-soft: rgba(82, 183, 154, 0.16);
+      --accent-text: #081c17;
+      --shadow-glass: 0 22px 50px -16px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    [data-theme="sakura"] {
+      --bg-base: #f9f3f5;
+      --bg-accent-1: rgba(226, 149, 174, 0.24);
+      --bg-accent-2: rgba(194, 176, 224, 0.24);
+      --bg-accent-3: rgba(247, 214, 200, 0.32);
+      --surface: rgba(255, 252, 254, 0.68);
+      --surface-strong: rgba(255, 255, 255, 0.88);
+      --surface-border: rgba(128, 72, 96, 0.12);
+      --text-primary: #301d26;
+      --text-secondary: #6d4f5d;
+      --text-muted: #937483;
+      --accent: #b84b76;
+      --accent-soft: rgba(184, 75, 118, 0.12);
+      --accent-text: #ffffff;
+      --shadow-glass: 0 18px 45px -16px rgba(96, 40, 66, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(620px circle at 12% 10%, var(--bg-accent-1), transparent 62%),
+        radial-gradient(560px circle at 88% 16%, var(--bg-accent-2), transparent 60%),
+        radial-gradient(680px circle at 50% 88%, var(--bg-accent-3), transparent 64%);
+      transition: background 0.4s ease;
+    }
+
+    .glass-card {
+      background: var(--surface);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--shadow-glass);
+      transition: background 0.3s ease, border-color 0.3s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-strong {
+      background: var(--surface-strong);
+      backdrop-filter: blur(26px) saturate(155%);
+      -webkit-backdrop-filter: blur(26px) saturate(155%);
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--shadow-glass);
+    }
+
+    .accent-btn {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .accent-btn:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .accent-pill {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .text-sec { color: var(--text-secondary); }
+    .text-mut { color: var(--text-muted); }
+
+    .theme-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      border: 2px solid transparent;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .theme-dot.active {
+      border-color: var(--text-primary);
+      transform: scale(1.14);
+    }
+
+    .tab-pill {
+      transition: all 0.2s ease;
+    }
+
+    .tab-pill.active {
+      background-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .faq-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.25s ease;
+    }
+
+    .faq-item.open .faq-body {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-inner {
+      overflow: hidden;
+    }
+
+    .faq-chevron {
+      transition: transform 0.25s ease;
+    }
+
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-emerald-500/20">
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 px-4 pt-3 pb-2">
+    <nav class="glass-strong max-w-6xl mx-auto rounded-2xl px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-8 h-8 rounded-xl flex items-center justify-center accent-btn font-bold text-sm shadow-sm">页</span>
+        <div class="leading-tight">
+          <span class="font-semibold tracking-tight text-base">一页</span>
+          <span class="text-xs text-mut ml-1 hidden sm:inline">OnePage</span>
+        </div>
+      </a>
+
+      <div class="hidden md:flex items-center gap-6 text-sm text-sec font-medium">
+        <a href="#features" class="hover:opacity-80 transition">核心特性</a>
+        <a href="#privacy" class="hover:opacity-80 transition">隐私承诺</a>
+        <a href="#faq" class="hover:opacity-80 transition">常见问题</a>
+        <a href="#changelog" class="hover:opacity-80 transition">更新日志</a>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-1.5 px-2 py-1 rounded-full glass-card" role="group" aria-label="切换液态玻璃主题">
+          <button type="button" class="theme-dot active" data-set-theme="forest" title="森系纸墨" style="background: linear-gradient(135deg,#2f6f4e,#a4c6a8);"></button>
+          <button type="button" class="theme-dot" data-set-theme="sand" title="晴空暖沙" style="background: linear-gradient(135deg,#c97a3b,#8cc0de);"></button>
+          <button type="button" class="theme-dot" data-set-theme="ink" title="静谧夜墨" style="background: linear-gradient(135deg,#18242c,#52b79a);"></button>
+          <button type="button" class="theme-dot" data-set-theme="sakura" title="樱雾晨光" style="background: linear-gradient(135deg,#c95f89,#d9c2ee);"></button>
+        </div>
+        <button type="button" id="nav-download-btn" class="accent-btn text-xs sm:text-sm font-medium px-3.5 py-2 rounded-xl flex items-center gap-1.5 shrink-0">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>下载 APK</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-20 space-y-20">
+    <!-- Hero Section -->
+    <section class="grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-6 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium accent-pill">
+          <span class="w-2 h-2 rounded-full bg-current animate-pulse"></span>
+          <span id="hero-version-badge">Android / 鸿蒙 2·3·4 通用版 · 本地优先</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.15]">
+          把每一天的碎片，<br />收进安静的一页。
+        </h1>
+
+        <p class="text-base sm:text-lg text-sec leading-relaxed max-w-xl">
+          专为安卓与鸿蒙手机、平板打造的液态玻璃日记与生活记录应用。支持碎片追记、轻量待办与准点提醒、全品牌动态照片、多平台听歌与运动健康、坚果云省流同步，以及可选的 AI 个人生活助理。
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" id="hero-download-btn" class="accent-btn px-6 py-3.5 rounded-2xl font-semibold text-sm sm:text-base flex items-center gap-2 shadow-lg">
+            <i data-lucide="smartphone" class="w-4 h-4"></i>
+            <span>免费下载最新版 APK</span>
+          </button>
+          <a href="#privacy" class="glass-card px-5 py-3.5 rounded-2xl font-medium text-sm sm:text-base flex items-center gap-2 hover:-translate-y-0.5">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span>查看隐私承诺</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 pt-2 max-w-md">
+          <div class="glass-card rounded-2xl p-3">
+            <div class="text-lg font-bold">0 账号</div>
+            <div class="text-xs text-mut mt-0.5">无开发者服务器</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3">
+            <div class="text-lg font-bold">全品牌</div>
+            <div class="text-xs text-mut mt-0.5">安卓 + 鸿蒙 2/3/4</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3">
+            <div class="text-lg font-bold">双端适配</div>
+            <div class="text-xs text-mut mt-0.5">手机浮岛 + 平板双栏</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Device Mockup -->
+      <div class="lg:col-span-6">
+        <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-1.5 p-1 rounded-xl glass-card">
+              <button type="button" class="tab-pill active text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5" data-device="phone">
+                <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>手机端
+              </button>
+              <button type="button" class="tab-pill text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5 text-sec" data-device="tablet">
+                <i data-lucide="tablet" class="w-3.5 h-3.5"></i>平板双栏
+              </button>
+            </div>
+            <div class="flex items-center gap-1.5 p-1 rounded-xl glass-card">
+              <button type="button" class="tab-pill active text-xs font-medium px-2.5 py-1 rounded-lg" data-screen="today">今日</button>
+              <button type="button" class="tab-pill text-xs font-medium px-2.5 py-1 rounded-lg text-sec" data-screen="settings">5大设置</button>
+              <button type="button" class="tab-pill text-xs font-medium px-2.5 py-1 rounded-lg text-sec" data-screen="companion">陪伴</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Preview Container -->
+          <div id="device-preview" class="rounded-2xl p-4 sm:p-5 glass-strong min-h-[340px] flex flex-col justify-between transition-all">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Bento Grid -->
+    <section id="features" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-mut">Core Features</span>
+          <h2 class="text-2xl sm:text-3xl font-bold mt-1">为日常记录打磨的每一处细节</h2>
+        </div>
+        <p class="text-sm text-sec max-w-md">去除单一品牌绑定，无论你用华为鸿蒙、小米、OPPO、vivo 还是三星，装上即用。</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="glass-card rounded-3xl p-6 space-y-3 hover:-translate-y-0.5">
+          <div class="w-10 h-10 rounded-2xl accent-pill flex items-center justify-center">
+            <i data-lucide="feather" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-semibold text-lg">碎片追记 & 轻量待办</h3>
+          <p class="text-sm text-sec leading-relaxed">随时记下一句话或几张图，支持独立时间戳追记与自由心情；内嵌今日待办，支持到点本地通知提醒与未完成自动顺延。</p>
+        </article>
+
+        <article class="glass-card rounded-3xl p-6 space-y-3 hover:-translate-y-0.5">
+          <div class="w-10 h-10 rounded-2xl accent-pill flex items-center justify-center">
+            <i data-lucide="aperture" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-semibold text-lg">全品牌无损动态照片</h3>
+          <p class="text-sm text-sec leading-relaxed">兼容小米、华为鸿蒙、OPPO、vivo 与三星动态照片格式，自动识别并支持日记内长按播放原声动态画面。</p>
+        </article>
+
+        <article class="glass-card rounded-3xl p-6 space-y-3 hover:-translate-y-0.5">
+          <div class="w-10 h-10 rounded-2xl accent-pill flex items-center justify-center">
+            <i data-lucide="music" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-semibold text-lg">全平台纯净听歌记录</h3>
+          <p class="text-sm text-sec leading-relaxed">原生支持 QQ 音乐、网易云音乐、酷狗、汽水、Apple Music 与 Spotify，严格通过 MediaSession 过滤状态栏歌词噪音。</p>
+        </article>
+
+        <article class="glass-card rounded-3xl p-6 space-y-3 hover:-translate-y-0.5">
+          <div class="w-10 h-10 rounded-2xl accent-pill flex items-center justify-center">
+            <i data-lucide="activity" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-semibold text-lg">运动健康 & 按需多端统计</h3>
+          <p class="text-sm text-sec leading-relaxed">兼容华为/小米/OPPO/vivo 健康与 Keep 截图识图，自动汇总本机屏幕使用时长；Windows 电脑统计按需开启，不留空白占位。</p>
+        </article>
+
+        <article class="glass-card rounded-3xl p-6 space-y-3 hover:-translate-y-0.5">
+          <div class="w-10 h-10 rounded-2xl accent-pill flex items-center justify-center">
+            <i data-lucide="cloud" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-semibold text-lg">坚果云私有同步 & 三档省流</h3>
+          <p class="text-sm text-sec leading-relaxed">直连个人坚果云 WebDAV，本机保留无损原图，云端默认高清压缩同步并支持 SHA-256 去重与仅 Wi-Fi 传图，轻松守住每月 1GB 免费额度。</p>
+        </article>
+
+        <article class="glass-card rounded-3xl p-6 space-y-3 hover:-translate-y-0.5">
+          <div class="w-10 h-10 rounded-2xl accent-pill flex items-center justify-center">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-semibold text-lg">可选 AI 个人生活助理</h3>
+          <p class="text-sm text-sec leading-relaxed">默认纯净 4-Tab 日记；按需开启陪伴空间并内置 3 套性格模板，聊天随口就能建待办、设提醒、写系统日历或归档碎片日记。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Privacy Pledge Section -->
+    <section id="privacy" class="glass-card rounded-3xl p-6 sm:p-10 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold accent-pill px-3 py-1 rounded-full">
+            <i data-lucide="lock" class="w-3.5 h-3.5"></i>隐私承诺 · Privacy First
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold">你的日记，只属于你自己</h2>
+        </div>
+        <p class="text-sm text-sec max-w-md">
+          一页是一款 100% 本地优先的独立应用，没有注册登录体系，没有开发者后台数据库，也不含任何广告或统计追踪 SDK。
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="glass-strong rounded-2xl p-5 space-y-2">
+          <div class="flex items-center gap-2 font-semibold text-base">
+            <i data-lucide="hard-drive" class="w-4 h-4"></i>
+            <span>无开发者服务器收集</span>
+          </div>
+          <p class="text-sm text-sec leading-relaxed">文字、照片、听歌与健康记录全部存在你的手机本地。开启多端同步时，数据仅在你设备与你个人坚果云之间直传。</p>
+        </div>
+        <div class="glass-strong rounded-2xl p-5 space-y-2">
+          <div class="flex items-center gap-2 font-semibold text-base">
+            <i data-lucide="key-round" class="w-4 h-4"></i>
+            <span>AI 直连官方接口</span>
+          </div>
+          <p class="text-sm text-sec leading-relaxed">若你启用 AI 日记整理或直连陪伴空间，请求直接从你手机发往你自己配置的模型开放平台（如 DeepSeek），绝不经第三方中转。</p>
+        </div>
+        <div class="glass-strong rounded-2xl p-5 space-y-2">
+          <div class="flex items-center gap-2 font-semibold text-base">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+            <span>权限透明、随时可控</span>
+          </div>
+          <p class="text-sm text-sec leading-relaxed">所有感知权限均为可选，不授权限也能正常写日记与存照片；内置指纹应用锁、防截屏开关与全量 ZIP 本地备份恢复。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="space-y-6">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-wider text-mut">FAQ</span>
+        <h2 class="text-2xl sm:text-3xl font-bold mt-1">安装、权限与费用常见问题</h2>
+      </div>
+
+      <div class="space-y-3" id="faq-list">
+        <div class="faq-item glass-card rounded-2xl open">
+          <button type="button" class="faq-trigger w-full text-left px-5 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base">
+            <span>支持哪些手机和平板？华为鸿蒙可以装吗？</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 shrink-0 text-mut"></i>
+          </button>
+          <div class="faq-body">
+            <div class="faq-inner px-5 pb-4 text-sm text-sec leading-relaxed">
+              全面支持主流安卓手机与平板（小米、红米、OPPO、vivo、一加、三星、荣耀等），以及兼容安卓 APK 的 <strong>华为 HarmonyOS 2 / 3 / 4</strong> 设备。纯血鸿蒙 HarmonyOS NEXT（5.0+）因系统不再支持安装 APK，暂无法使用。
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item glass-card rounded-2xl">
+          <button type="button" class="faq-trigger w-full text-left px-5 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base">
+            <span>为什么会申请通知、使用情况、相册与日历权限？</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 shrink-0 text-mut"></i>
+          </button>
+          <div class="faq-body">
+            <div class="faq-inner px-5 pb-4 text-sm text-sec leading-relaxed">
+              这些权限全部仅在你的设备本地运行、按需开启：<strong>发送通知权限</strong>用于待办事项到点准点提醒（绝无营销推送）；<strong>通知使用权</strong>用于通过 MediaSession 读取歌名与健康通知；<strong>使用情况权限</strong>用于生成屏幕时间卡片；<strong>相册与日历权限</strong>仅在导入动态照片或确认由 AI 写入系统日程时按需申请。
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item glass-card rounded-2xl">
+          <button type="button" class="faq-trigger w-full text-left px-5 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base">
+            <span>使用 AI 整理日记和直连陪伴空间需要花钱吗？</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 shrink-0 text-mut"></i>
+          </button>
+          <div class="faq-body">
+            <div class="faq-inner px-5 pb-4 text-sm text-sec leading-relaxed">
+              一页本身 <strong>100% 免费</strong>，不填 API Key 也能完整使用日记、照片、听歌、屏幕统计与坚果云同步。如果启用 AI 整理、手表截图识图或直连陪伴空间，推荐使用 DeepSeek 开放平台的 <code>deepseek-flash</code> 模型（原生支持看图，App 内置余额查询与图片自动压缩省流），日常重度使用大约 <strong>1–2 元/月</strong>，充 10 元就能用半年以上。
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item glass-card rounded-2xl">
+          <button type="button" class="faq-trigger w-full text-left px-5 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base">
+            <span>安装 APK 时系统提示「未知来源」或「未经应用商店备案」怎么办？</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 shrink-0 text-mut"></i>
+          </button>
+          <div class="faq-body">
+            <div class="faq-inner px-5 pb-4 text-sm text-sec leading-relaxed">
+              这是独立开发应用未上架商业应用商店时的常规系统拦截提示。所有安装包均直接托管在公开仓库 <code>Venti17/onepage-releases</code>，在安装确认页选择「了解风险 / 仍要安装」或开启浏览器「安装未知应用」权限即可完成安装。
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item glass-card rounded-2xl">
+          <button type="button" class="faq-trigger w-full text-left px-5 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base">
+            <span>以后发布新版本怎么更新？会丢失日记吗？</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 shrink-0 text-mut"></i>
+          </button>
+          <div class="faq-body">
+            <div class="faq-inner px-5 pb-4 text-sm text-sec leading-relaxed">
+              打开「一页 → 设置 → 陪伴空间与关于 → 检查更新」，App 会自动读取 GitHub Releases 与国内加速镜像下载新版 APK，直接覆盖安装即可，<strong>所有本地日记、照片和设置都会完整保留</strong>。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Changelog Section -->
+    <section id="changelog" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-mut">Release Timeline</span>
+          <h2 class="text-2xl sm:text-3xl font-bold mt-1">更新日志</h2>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-mut">
+          <span id="changelog-source-status">同步自 Venti17/onepage-releases</span>
+          <button type="button" id="refresh-release-btn" class="glass-card px-2.5 py-1 rounded-lg hover:opacity-80 flex items-center gap-1">
+            <i data-lucide="refresh-cw" class="w-3 h-3"></i>刷新
+          </button>
+        </div>
+      </div>
+
+      <div id="changelog-list" class="space-y-3">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-black/5 py-8 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-mut">
+      <div class="flex items-center gap-2">
+        <span class="font-semibold text-sec">一页 OnePage</span>
+        <span>·</span>
+        <span>本地优先的安卓与鸿蒙日记应用</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://github.com/Venti17/onepage-releases" target="_blank" rel="noopener noreferrer" class="hover:underline">GitHub Releases</a>
+        <a href="#privacy" class="hover:underline">隐私承诺</a>
+        <a href="#faq" class="hover:underline">常见问题</a>
+        <button type="button" id="open-credits-btn" class="hover:underline cursor-pointer">鸣谢名单</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Download Modal -->
+  <div id="download-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/40 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="glass-strong w-full max-w-md rounded-3xl p-6 space-y-5 relative">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="text-xs font-semibold accent-pill px-2.5 py-1 rounded-full" id="modal-version-tag">Latest Release</span>
+          <h3 id="modal-title" class="text-xl font-bold mt-2">下载 一页 OnePage</h3>
+          <p class="text-xs text-mut mt-1" id="modal-release-meta">Android 8.0+ / HarmonyOS 2·3·4 通用 APK</p>
+        </div>
+        <button type="button" id="close-modal-btn" class="w-8 h-8 rounded-full glass-card flex items-center justify-center hover:opacity-80" aria-label="关闭弹窗">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 space-y-2 text-xs text-sec" id="modal-release-notes">
+        <div class="font-semibold text-sm">本版亮点</div>
+        <ul class="list-disc pl-4 space-y-1">
+          <li>全平台音乐监听（QQ 音乐 / 网易云 / 酷狗等）</li>
+          <li>鸿蒙 2/3/4 与多品牌动态照片、运动健康适配</li>
+          <li>全新 5 大分组清爽设置页与新手 3 步引导</li>
+          <li>新增轻量待办事项（到点通知提醒 + 自动顺延）</li>
+          <li>陪伴空间升级为可选 AI 个人生活助理（3 套模板 + 对话建待办/写日历）</li>
+        </ul>
+      </div>
+
+      <div class="space-y-2.5">
+        <a id="mirror-apk-link" href="https://github.com/Venti17/onepage-releases/releases/latest" target="_blank" rel="noopener noreferrer" class="accent-btn w-full py-3 px-4 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2">
+          <i data-lucide="zap" class="w-4 h-4"></i>
+          <span>国内高速镜像下载（推荐）</span>
+        </a>
+        <a id="direct-apk-link" href="https://github.com/Venti17/onepage-releases/releases/latest" target="_blank" rel="noopener noreferrer" class="glass-card w-full py-3 px-4 rounded-2xl font-medium text-sm flex items-center justify-center gap-2 hover:opacity-90">
+          <i data-lucide="github" class="w-4 h-4"></i>
+          <span>GitHub Releases 官方源下载</span>
+        </a>
+        <button type="button" id="copy-link-btn" class="w-full py-2.5 px-4 rounded-2xl text-xs text-sec hover:opacity-80 flex items-center justify-center gap-1.5">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          <span id="copy-link-label">复制官网分享链接</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Credits Modal -->
+  <div id="credits-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/40 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="credits-modal-title">
+    <div class="glass-strong w-full max-w-md rounded-3xl p-6 space-y-4 relative">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="text-xs font-semibold accent-pill px-2.5 py-1 rounded-full">Credits · 致谢</span>
+          <h3 id="credits-modal-title" class="text-xl font-bold mt-2">鸣谢名单</h3>
+          <p class="text-xs text-mut mt-1">感谢每一位陪伴「一页」成长、提出宝贵点子的朋友</p>
+        </div>
+        <button type="button" id="close-credits-btn" class="w-8 h-8 rounded-full glass-card flex items-center justify-center hover:opacity-80" aria-label="关闭鸣谢弹窗">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="space-y-2.5">
+        <div class="glass-card rounded-2xl p-4 flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl accent-pill flex items-center justify-center font-bold text-sm shrink-0">串</div>
+          <div class="space-y-1 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-semibold text-sm">小牛肉串</span>
+              <span class="text-[11px] accent-pill px-2 py-0.5 rounded-full">功能灵感贡献</span>
+            </div>
+            <p class="text-xs text-sec leading-relaxed">提出了「轻量待办事项（To-Do）」的实用建议，让一页在安静记录日常之外，也能轻松接住每天的小计划与提醒。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-[11px] text-mut text-center pt-1">
+        如果你也有好点子，欢迎在 GitHub 仓库留言，你的名字也会出现在这里。
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 glass-strong px-4 py-2.5 rounded-full text-xs font-medium opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <script>
+    const REPO = 'Venti17/onepage-releases';
+    const SITE_URL = 'https://venti17.github.io/onepage-releases/';
+    const RAW_BASE = `https://raw.githubusercontent.com/${REPO}/main`;
+    const FALLBACK_LATEST = {
+      versionName: 'v2.4.0',
+      releaseDate: '即将同步最新公开发布',
+      apkUrl: `https://github.com/${REPO}/releases/latest`,
+      notes: [
+        '新增轻量待办事项（支持通知权限准点提醒、自动顺延与日记联动）',
+        '陪伴空间升级为可选 AI 个人生活助理（内置 3 套模板，支持对话建待办/写日历/转碎片）',
+        '接入 GitHub Releases 公开统一 OTA 与云端照片三档省流同步',
+        '音乐监听扩展至 QQ 音乐 / 网易云 / 酷狗，适配鸿蒙 2/3/4 及多品牌动态照片',
+        '全新 5 大分组清爽设置页、新手 3 步引导与 DeepSeek 余额实时查询'
+      ]
+    };
+    const FALLBACK_CHANGELOG = [
+      {
+        version: 'v2.4.0',
+        date: '最新发布',
+        highlights: [
+          '公开统一 OTA 与隐私隔离：支持 GitHub Releases 与 ghfast.top 国内加速镜像',
+          '全品牌通用化：扩展网易云/酷狗等全平台听歌，兼容鸿蒙/OPPO/vivo/三星动态照片与运动健康',
+          '设置页彻底重构为 5 大液态玻璃分级分组，新增新手 3 步快速上手与 DeepSeek 余额查询',
+          '新增轻量待办事项与本地通知提醒，陪伴空间升级为可选 AI 个人生活助理（内置 3 套模板，支持对话建待办/写日历/转碎片）',
+          '新增云端照片三档省流同步（默认高清压缩），守住坚果云 1GB/月 免费额度'
+        ]
+      },
+      {
+        version: 'v2.3.0',
+        date: '历史里程碑',
+        highlights: [
+          '支持手机可拖拽液态玻璃悬浮岛与平板横屏左侧悬浮轨双栏布局',
+          '新增碎片独立时间戳追记、自定义心情标签与月度 Bento 回顾',
+          '支持坚果云 WebDAV 双向同步与全量 ZIP 备份恢复'
+        ]
+      }
+    ];
+
+    const state = {
+      theme: 'forest',
+      device: 'phone',
+      screen: 'today',
+      latest: FALLBACK_LATEST,
+      changelog: FALLBACK_CHANGELOG
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.opacity = '1';
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { el.style.opacity = '0'; }, 2200);
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      try { localStorage.setItem('onepage_theme', theme); } catch (_) {}
+      document.querySelectorAll('[data-set-theme]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.setTheme === theme);
+      });
+    }
+
+    function renderPreview() {
+      const container = document.getElementById('device-preview');
+      const isTablet = state.device === 'tablet';
+
+      if (state.screen === 'today') {
+        const diaryCard = `
+          <div class="glass-card rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold accent-pill px-2 py-0.5 rounded-full">晴 · 18°C</span>
+                <span class="text-xs text-mut">14:20 · 图书馆窗边</span>
+              </div>
+              <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">LIVE 动态</span>
+            </div>
+            <p class="text-xs sm:text-sm leading-relaxed">下午把设置页理顺成了五个大分组，顺手给朋友配好了直连 AI 模板，窗外树影刚好落在书页上。</p>
+            <div class="flex flex-wrap gap-1.5 text-[11px] text-sec">
+              <span class="px-2 py-0.5 rounded-lg glass-card">🎵 网易云 · 晴天</span>
+              <span class="px-2 py-0.5 rounded-lg glass-card">🚶 6,842 步</span>
+              <span class="px-2 py-0.5 rounded-lg glass-card">📱 今日 2h 18m</span>
+            </div>
+          </div>`;
+
+        const todoStrip = `
+          <div class="glass-card rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="accent-pill px-1.5 py-0.5 rounded-md text-[10px] font-semibold shrink-0">待办</span>
+              <span class="truncate">20:00 交实验报告 · 提醒已开</span>
+            </div>
+            <span class="text-[11px] text-mut shrink-0">1/2</span>
+          </div>`;
+
+        const followUp = `
+          <div class="glass-card rounded-2xl p-3 space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] text-mut">
+              <span>追记 · 21:05</span>
+              <span>心情：松弛</span>
+            </div>
+            <p class="text-xs text-sec">晚上散步顺便同步了坚果云，Wi-Fi 环境下自动完成动态照片去重备份。</p>
+          </div>`;
+
+        const navBar = isTablet
+          ? `<div class="w-16 shrink-0 glass-card rounded-2xl p-2 flex flex-col items-center justify-between text-[10px] text-sec">
+              <div class="space-y-3 flex flex-col items-center pt-1">
+                <span class="w-8 h-8 rounded-xl accent-btn flex items-center justify-center font-bold">今</span>
+                <span>足迹</span>
+                <span>回顾</span>
+                <span>设置</span>
+              </div>
+              <span class="text-[10px] text-mut">平板轨</span>
+            </div>`
+          : `<div class="glass-card rounded-full px-4 py-2 flex items-center justify-around text-[11px] text-sec mt-3">
+              <span class="font-semibold" style="color:var(--accent)">今日</span>
+              <span>足迹</span>
+              <span>回顾</span>
+              <span>设置</span>
+            </div>`;
+
+        container.innerHTML = isTablet
+          ? `<div class="flex gap-3 h-full">
+              ${navBar}
+              <div class="flex-1 grid grid-cols-2 gap-3">
+                <div class="space-y-2.5">
+                  <div class="text-xs font-semibold text-mut">今日时间流</div>
+                  ${diaryCard}
+                  ${followUp}
+                </div>
+                <div class="glass-card rounded-2xl p-3.5 space-y-2.5 flex flex-col justify-between">
+                  <div class="space-y-2">
+                    <div class="text-xs font-semibold text-mut">今日感知汇总</div>
+                    <div class="text-xs text-sec space-y-1.5">
+                      <div class="flex justify-between"><span>音乐监听（多平台）</span><span class="font-medium">14 首</span></div>
+                      <div class="flex justify-between"><span>运动健康</span><span class="font-medium">6,842 步</span></div>
+                      <div class="flex justify-between"><span>手机 + 平板</span><span class="font-medium">3h 42m</span></div>
+                    </div>
+                  </div>
+                  <div class="text-[11px] accent-pill px-2.5 py-1.5 rounded-xl">未接入电脑脚本时自动隐藏电脑占位</div>
+                </div>
+              </div>
+            </div>`
+          : `<div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold">12月3日 · 星期四</span>
+                <span class="text-xs text-mut">纯净 4-Tab</span>
+              </div>
+              ${todoStrip}
+              ${diaryCard}
+              ${followUp}
+            </div>${navBar}`;
+      } else if (state.screen === 'settings') {
+        const groups = [
+          ['外观与主题', '森系纸墨 · 液态玻璃开启'],
+          ['AI 与日记整理', 'DeepSeek · 余额 ¥12.48'],
+          ['记录与感知', 'QQ/网易云/酷狗 · 运动健康'],
+          ['同步、备份与安全', '坚果云 · 高清压缩 · 仅 Wi-Fi'],
+          ['陪伴空间与关于', '直连 AI 模式 · 已是最新版']
+        ];
+        const listHtml = groups.map(([t, s], idx) => `
+          <div class="glass-card rounded-xl px-3 py-2 flex items-center justify-between ${idx === 1 && isTablet ? 'ring-1 ring-emerald-600/40' : ''}">
+            <div>
+              <div class="text-xs font-semibold">${t}</div>
+              <div class="text-[11px] text-mut">${s}</div>
+            </div>
+            <span class="text-xs text-mut">›</span>
+          </div>`).join('');
+
+        container.innerHTML = isTablet
+          ? `<div class="grid grid-cols-12 gap-3 h-full">
+              <div class="col-span-5 space-y-2">${listHtml}</div>
+              <div class="col-span-7 glass-card rounded-2xl p-4 space-y-3">
+                <div class="text-xs font-semibold">AI 与日记整理</div>
+                <div class="glass-strong rounded-xl p-3 space-y-1.5 text-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-medium">DeepSeek API</span>
+                    <span class="accent-pill px-2 py-0.5 rounded-full text-[11px]">可用余额 ¥12.48</span>
+                  </div>
+                  <div class="text-[11px] text-mut">模型：deepseek-flash（原生看图 · 约 1–2 元/月）</div>
+                </div>
+                <div class="text-[11px] text-sec">平板横屏采用经典「左侧设置目录 + 右侧当前子页」双栏交互，告别超长滚动列表。</div>
+              </div>
+            </div>`
+          : `<div class="space-y-2">
+              <div class="glass-card rounded-xl px-3 py-2 text-[11px] accent-pill flex items-center justify-between">
+                <span>新手 3 步快速上手（可一键关闭）</span>
+                <span>2/3</span>
+              </div>
+              ${listHtml}
+            </div>`;
+      } else {
+        container.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-semibold">陪伴空间（可选开关）</span>
+              <span class="text-[11px] accent-pill px-2.5 py-0.5 rounded-full">直连 AI 模式</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center text-[11px]">
+              <div class="glass-card rounded-xl p-2.5 font-medium">🌿 温柔日常</div>
+              <div class="glass-card rounded-xl p-2.5 text-sec">🧭 理性复盘</div>
+              <div class="glass-card rounded-xl p-2.5 text-sec">💬 松弛损友</div>
+            </div>
+            <div class="glass-card rounded-2xl p-3.5 space-y-2 text-xs text-sec">
+              <div class="font-semibold text-[11px] text-mut">个人生活助理 · 轻确认卡片</div>
+              <p>「好，帮你记下了明天下午三点看牙，顺手设好提前半小时提醒？」</p>
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <span class="text-[11px] accent-pill px-2.5 py-1 rounded-lg font-medium">✓ 一键写入待办并设提醒</span>
+                <span class="text-[11px] text-mut">也可同步至系统日历</span>
+              </div>
+            </div>
+          </div>
+          <div class="text-[11px] text-mut mt-3">新用户默认关闭，不开启即为纯粹日记工具。</div>`;
+      }
+    }
+
+    function renderChangelog(items) {
+      const list = document.getElementById('changelog-list');
+      list.innerHTML = items.map(item => `
+        <div class="glass-card rounded-2xl p-5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="font-bold text-base">${item.version || item.versionName || '新版发布'}</span>
+            <span class="text-xs text-mut">${item.date || item.releaseDate || ''}</span>
+          </div>
+          <ul class="list-disc pl-5 space-y-1 text-sm text-sec">
+            ${(item.highlights || item.notes || []).map(line => `<li>${line}</li>`).join('')}
+          </ul>
+        </div>`).join('');
+    }
+
+    function updateModalFromLatest(latest) {
+      const ver = latest.versionName || latest.version || 'Latest';
+      document.getElementById('hero-version-badge').textContent = `${ver} · Android / 鸿蒙 2·3·4 通用版`;
+      document.getElementById('modal-version-tag').textContent = ver;
+      document.getElementById('modal-release-meta').textContent = `${latest.releaseDate || '最新版'} · Android 8.0+ / HarmonyOS 2·3·4`;
+
+      const directUrl = latest.apkUrl || latest.downloadUrl || `https://github.com/${REPO}/releases/latest`;
+      const mirrorUrl = directUrl.startsWith('https://github.com/') && directUrl.endsWith('.apk')
+        ? `https://ghfast.top/${directUrl}`
+        : directUrl;
+
+      document.getElementById('direct-apk-link').href = directUrl;
+      document.getElementById('mirror-apk-link').href = mirrorUrl;
+
+      const notes = Array.isArray(latest.notes)
+        ? latest.notes
+        : typeof latest.notes === 'string'
+          ? latest.notes.split('\n').filter(Boolean)
+          : FALLBACK_LATEST.notes;
+
+      document.getElementById('modal-release-notes').innerHTML = `
+        <div class="font-semibold text-sm">本版更新内容</div>
+        <ul class="list-disc pl-4 space-y-1">${notes.map(n => `<li>${n}</li>`).join('')}</ul>`;
+    }
+
+    async function fetchReleaseData(isManual = false) {
+      const statusEl = document.getElementById('changelog-source-status');
+      statusEl.textContent = '正在同步最新发版信息…';
+      try {
+        const [latestRes, logRes] = await Promise.allSettled([
+          fetch(`${RAW_BASE}/latest.json`, { cache: 'no-store' }),
+          fetch(`${RAW_BASE}/changelog.json`, { cache: 'no-store' })
+        ]);
+
+        let synced = false;
+        if (latestRes.status === 'fulfilled' && latestRes.value.ok) {
+          const data = await latestRes.value.json();
+          state.latest = data;
+          updateModalFromLatest(data);
+          synced = true;
+        }
+        if (logRes.status === 'fulfilled' && logRes.value.ok) {
+          const logData = await logRes.value.json();
+          const list = Array.isArray(logData) ? logData : (logData.releases || logData.versions || []);
+          if (list.length) {
+            state.changelog = list;
+            renderChangelog(list);
+            synced = true;
+          }
+        }
+        statusEl.textContent = synced
+          ? `已实时同步自 ${REPO}`
+          : `已就绪 · 首次发布 OTA 后自动同步 ${REPO}`;
+        if (isManual) showToast(synced ? '已刷新最新版本信息' : '仓库尚未推送 latest.json，当前显示预览信息');
+      } catch (_) {
+        statusEl.textContent = `已就绪 · 绑定仓库 ${REPO}`;
+        if (isManual) showToast('暂未连接到 GitHub，当前显示本地预览信息');
+      }
+    }
+
+    function openModal() {
+      const modal = document.getElementById('download-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openCreditsModal() {
+      const modal = document.getElementById('credits-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCreditsModal() {
+      const modal = document.getElementById('credits-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('download-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyShareUrl() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(SITE_URL).then(() => showToast('已复制官网地址')).catch(() => fallbackCopy());
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function fallbackCopy() {
+      const ta = document.createElement('textarea');
+      ta.value = SITE_URL;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('已复制官网地址'); } catch (_) { showToast('复制失败，请手动复制网址'); }
+      document.body.removeChild(ta);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const saved = localStorage.getItem('onepage_theme');
+        if (saved) applyTheme(saved);
+      } catch (_) {}
+
+      document.querySelectorAll('[data-set-theme]').forEach(btn => {
+        btn.addEventListener('click', () => applyTheme(btn.dataset.setTheme));
+      });
+
+      document.querySelectorAll('[data-device]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.device = btn.dataset.device;
+          document.querySelectorAll('[data-device]').forEach(b => {
+            const active = b.dataset.device === state.device;
+            b.classList.toggle('active', active);
+            b.classList.toggle('text-sec', !active);
+          });
+          renderPreview();
+        });
+      });
+
+      document.querySelectorAll('[data-screen]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.screen = btn.dataset.screen;
+          document.querySelectorAll('[data-screen]').forEach(b => {
+            const active = b.dataset.screen === state.screen;
+            b.classList.toggle('active', active);
+            b.classList.toggle('text-sec', !active);
+          });
+          renderPreview();
+        });
+      });
+
+      document.querySelectorAll('.faq-trigger').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+          trigger.closest('.faq-item').classList.toggle('open');
+        });
+      });
+
+      document.getElementById('nav-download-btn').addEventListener('click', openModal);
+      document.getElementById('hero-download-btn').addEventListener('click', openModal);
+      document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+      document.getElementById('open-credits-btn').addEventListener('click', openCreditsModal);
+      document.getElementById('close-credits-btn').addEventListener('click', closeCreditsModal);
+      document.getElementById('credits-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'credits-modal') closeCreditsModal();
+      });
+      document.getElementById('download-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'download-modal') closeModal();
+      });
+      document.getElementById('copy-link-btn').addEventListener('click', copyShareUrl);
+      document.getElementById('refresh-release-btn').addEventListener('click', () => fetchReleaseData(true));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { closeModal(); closeCreditsModal(); }
+      });
+
+      renderPreview();
+      updateModalFromLatest(state.latest);
+      renderChangelog(state.changelog);
+      fetchReleaseData(false);
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
