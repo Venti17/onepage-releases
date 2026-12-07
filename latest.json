@@ -1,9 +1,9 @@
 {
-  "versionCode": 32,
-  "versionName": "3.6.15",
-  "apkFile": "onepage-v3.6.15-b32.apk",
-  "sha256": "98427d22aaf1eedc5757d39ce97e6b42f214dee897eadd1143056bb3719c0f19",
-  "notes": "1. 修复点击底栏「日记」闪退问题并完善 Release 混淆保护\n2. 全面增强液态玻璃通透度、边缘折射高光与氛围层次\n3. 优化「记一页」按钮位置避免遮挡空态提示",
-  "publishedAt": 1796635838363,
-  "tagName": "v3.6.15-b32"
+  "versionCode": 33,
+  "versionName": "3.6.16",
+  "apkFile": "onepage-v3.6.16-b33.apk",
+  "sha256": "a4e48f94dd10a2a1968c53effdbe6b9152655186ae832824b298d960727d03f0",
+  "notes": "紧急修复部分机型点击按钮闪退问题，恢复全页面稳定流畅运行",
+  "publishedAt": 1796637834856,
+  "tagName": "v3.6.16-b33"
 }
